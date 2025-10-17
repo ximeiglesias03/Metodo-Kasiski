@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasiski</title>
+</head>
+<body>
+    
+    <script>
+        //Paso 1: Texto cifrado
+        //Paso 2: longitud = 3
+        //Paso 3: Crear objeto 
+        //Paso 4: Recorrerlo , extraer la secuencia 3
+        //Paso 5: "ABC": [8,12,20]
+        //Paso 6: Calcular las diferencias entre las posiciones
+        //Paso 7: Crear una funcion mcd(a,b)
+        //Paso 8: Devolver el valor final
+        //Paso 9: Si es mayor que 1, es la longitud probable de la clave
+        //Paso 10: Si no, no se ha podido determinar la longitud probable de la clave
+         
+
+
+          
+        let texto = "ABABCDCDABABCDCD";
+        let longitud = 3;
+        let repeticiones = {};
+
+        for(let i=0 ; i<=texto.length - longitud; i++){
+            let secuencia = texto.substring(i, i + longitud)
+            console.log("Secuencias encontradas: ", secuencia);
+
+            if (repeticiones[secuencia]) {
+                repeticiones[secuencia].push(i);
+            } else {
+                // si no existía, la creamos con la posición actual
+                repeticiones[secuencia] = [i];
+            }
+            
+        }
+
+        //Filtrar solo las que se repiten mas de una vez
+        for(let secuencia in repeticiones){
+            if(repeticiones[secuencia].length < 2){
+                delete repeticiones[secuencia];
+            }
+
+        }
+
+        console.log("Secuencias repetidas y su posiciones: ", repeticiones);
+
+        //Calcular las distancias entre repeticiones
+        let distancias = [];
+
+        for (let secuencia in repeticiones) {
+        let posiciones = repeticiones[secuencia];
+
+        // recorrer cada par de posiciones consecutivas
+        for (let i = 0; i < posiciones.length - 1; i++) {
+            let distancia = posiciones[i + 1] - posiciones[i]; // ejemplo posiciones[1] - posiciones[0]
+            distancias.push(distancia);
+        }
+        }
+
+        console.log("Distancias encontradas: ", distancias);
+
+
+        //Calcular MCD 
+        function mcd(a,b) {
+            //Algortimo de Euclides
+            return b === 0 ? a : mcd(b, a % b);
+            
+        }
+        
+
+        //Funcion para calcular el MCD
+        function mcdListas(lista) {
+            if (lista.length === 0) return 0;
+            let resultado = lista[0];
+            for (let i = 1; i < lista.length; i++) {
+                resultado = mcd(resultado, lista[i]);
+            }
+            return resultado;                                                             
+            
+        }
+
+        let posiblesLongitudClave = mcdListas(distancias);
+        console.log("Tamañano probable de la clave: ", posiblesLongitudClave);
+
+        //Resultado Final
+        if (posiblesLongitudClave > 1) {
+            console.log("La longitud probable de la clave es: ", posiblesLongitudClave);
+        } else {
+            console.log("No se pudo determinar una longitud probable para la clave.");
+        }   
+        
+
+
+    </script>
+    
+</body>
+</html>
